@@ -6,6 +6,11 @@
 == 2026
 
 #tufted.blog-entry(
+  date: datetime(year: 2026, month: 12, day: 15),
+  path: "2026-12-15-ggtypst/",
+  title: "ggtypst: The Story of Building My First R Package",
+)
+#tufted.blog-entry(
   date: datetime(year: 2026, month: 11, day: 26),
   path: "2026-11-26-brew-r/",
   title: "Homebrew 装的 R 总是从源码编译 R 包",
