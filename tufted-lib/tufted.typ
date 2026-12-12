@@ -8,12 +8,13 @@
 #import "links.typ": icon-link, template-links
 #import "metadata.typ": metadata
 #import "byline.typ": template-byline
+#import "text-style.typ": template-text-style
 
 /// The main wrapper function of Tufted Blog Template.
 ///
 /// Builds the document shell, metadata, styles and scripts, navigation, article,
-/// and footer. The template also installs show rules for figures, notes,
-/// references, math, links, and article bylines.
+/// and footer. The template also installs show rules for text colors, figures,
+/// notes, references, math, links, and article bylines.
 ///
 /// - `header-links`: Dictionary mapping navigation URLs to visible labels.
 /// - `tags`: Article tag strings, normalized and exported for the catalogue.
@@ -33,8 +34,11 @@
 ///   RSS discovery metadata.
 /// - `header-elements`: Custom content shown above the navigation.
 /// - `footer-elements`: Custom content shown in the site footer.
-/// - `css`: Additional stylesheet URLs appended after the bundled styles.
-/// - `js-scripts`: Additional script URLs, loaded after the bundled scripts.
+/// - `fonts`: Dictionary mapping font family names to web font URLs. Font files
+///   (`.woff2`, `.woff`, `.ttf`, `.otf`) get an `@font-face` rule; other URLs,
+///   such as Google Fonts or CDN stylesheets, are loaded as stylesheets.
+/// - `css`: Additional stylesheet URL or URLs appended after the bundled styles.
+/// - `js-scripts`: Additional script URL or URLs, loaded with `defer` after the bundled scripts.
 /// - `margin-citations`: Enable bibliography entries as margin notes.
 /// - `content`: Main page content.
 ///
@@ -67,6 +71,9 @@
   header-elements: (),
   footer-elements: (),
 
+  // Web fonts for `text(font: ...)`
+  fonts: (:),
+
   // Custom CSS and JS Scripts
   css: ("/assets/custom.css",),
   js-scripts: (),
@@ -77,6 +84,7 @@
   content,
 ) = {
   // Apply styling
+  show: template-text-style
   show: template-math
   show: template-refs
   show: template-notes
@@ -134,22 +142,58 @@
           "/assets/tufted.css",
           "/assets/theme.css",
         )
-        for (css-link) in (base-css + css).dedup() {
+        let as-array(paths) = if type(paths) == str { (paths,) } else { paths }
+        for (css-link) in (base-css + as-array(css)).dedup() {
           html.link(rel: "stylesheet", href: css-link)
         }
 
+        // Load web fonts: font files get @font-face rules, other URLs are stylesheets
+        assert(type(fonts) == dictionary, message: "fonts must map font family names to URLs")
+        let font-formats = (woff2: "woff2", woff: "woff", ttf: "truetype", otf: "opentype")
+        let font-faces = ()
+        let font-css = ()
+        for (family, src) in fonts {
+          assert(type(src) == str, message: "fonts must map font family names to URLs")
+          assert(
+            not family.contains("\"") and not src.contains("\""),
+            message: "Font family names and URLs must not contain double quotes",
+          )
+
+          let extension = lower(src.split("?").first().split("#").first().split(".").last())
+          if extension in font-formats {
+            font-faces.push(
+              "@font-face { font-family: \""
+                + family
+                + "\"; src: url(\""
+                + src
+                + "\") format(\""
+                + font-formats.at(extension)
+                + "\"); font-display: swap; }",
+            )
+          } else {
+            font-css.push(src)
+          }
+        }
+        for (css-link) in font-css.dedup() {
+          html.link(rel: "stylesheet", href: css-link)
+        }
+        if font-faces.len() > 0 {
+          html.style(font-faces.join("\n"))
+        }
+
         // load JS scripts
+        let theme-js = "/assets/scripts/theme-toggle.js"
+        html.script(src: theme-js)
         let base-js = (
           "/assets/scripts/code-blocks.js",
           "/assets/scripts/format-headings.js",
-          "/assets/scripts/theme-toggle.js",
           "/assets/scripts/marginnote-toggle.js",
           "/assets/scripts/toc.js",
           "/assets/scripts/back-to-top.js",
           "/assets/scripts/math-copy.js",
         )
-        for (js-src) in (base-js + js-scripts).dedup() {
-          html.script(src: js-src)
+        for (js-src) in (base-js + as-array(js-scripts)).dedup().filter(src => src != theme-js) {
+          html.script(src: js-src, defer: true)
         }
         // Must run before sidenote-layout.js so the new notes get laid out
         if margin-citations { html.script(type: "module", src: "/assets/scripts/cite-margin.js") }
@@ -191,7 +235,7 @@
                 }
                 // RSS feed icon
                 if feed-dir != none and feed-dir.len() > 0 {
-                  let label = if lang == "zh" { "订阅 RSS" } else { "Subscribe via RSS" }
+                  let label = if lang.starts-with("zh") { "订阅 RSS" } else { "Subscribe via RSS" }
                   html.elem(
                     "a",
                     attrs: (
@@ -211,7 +255,7 @@
                     id: "theme-toggle",
                     class: "nav-icon theme-toggle-btn",
                     type: "button",
-                    aria-label: "Toggle theme",
+                    aria-label: if lang.starts-with("zh") { "切换主题" } else { "Toggle theme" },
                   ),
                   "",
                 )
