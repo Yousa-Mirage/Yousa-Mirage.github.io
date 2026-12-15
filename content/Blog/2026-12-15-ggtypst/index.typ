@@ -2,7 +2,7 @@
 #import "@preview/theorion:0.6.0": quote-block
 #show: template.with(
   title: "ggtypst: The Story of Building My First R Package",
-  author: "天然純真",
+  author: "Yousa Mirage",
   date: datetime(year: 2026, month: 12, day: 15),
   tags: ("R", "Rust", "ggtypst", "Typst"),
   lang: "en",
