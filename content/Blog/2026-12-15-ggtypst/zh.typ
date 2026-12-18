@@ -65,7 +65,7 @@ install.packages(
 你该怎么办？
 
 - `ggplot2` 基础文本函数适合普通标签，但学术图表经常需要公式、符号和特殊样式；
-- 可以使用 `base::expression()` 添加数学元素，但是它的语法不够自然，功能也比较有限#footnote[参见 Thomas Lin Pedersen 的博客文章 #link("https://opensource.posit.co/blog/2026-12-10_text-rendering-updates/")[_We can have it all: Updates on text rendering in R_] 。]
+- 可以使用 `base::expression()` 添加数学元素，但是它的语法不够自然，功能也比较有限#footnote[参见 Thomas Lin Pedersen 的博客文章 #link("https://opensource.posit.co/blog/2026-12-10_text-rendering-updates/")[_We can have it all: Updates on text rendering in R_] 。]；
 - `latex2exp` 包可以将 LaTeX 数学表达式转换为 R 表达式，但是它也受到 `expression()` 的功能限制；
 - `ggtext` 包支持使用 Markdown 和 HTML 标签来设置文本样式，但也不支持复杂样式和复杂公式；
 - `tikzDevice` / `ggtikz` 可以调用 LaTeX 来完成这些排版，但使用起来过于复杂，并且必须依赖庞大的外部 TeX 工具链；
@@ -73,7 +73,7 @@ install.packages(
 
 针对 `ggplot2` 生态中的复杂样式和排版问题，我自己没有找到一个简单、轻量、易于使用的解决方案。我自己对 LaTeX 是深恶痛绝，那么自然而然地看向了 Typst。Typst 是一个用 Rust 编写的开源排版引擎，既支持简单的标记语法，又支持复杂的编程排版，并且渲染速度极快，能完美解决上述的排版问题。Typst 提供了 `typst` crates，能够作为 Rust 后端集成进 R 包中。
 
-于是，我迅速让 Claude 进行了一个可行性验证#footnote[当时 GitHub Copilot 中有按对对话次数计费的 Claude Opus 模型，学生账号爽用。俱往矣！]，先调用 typst-cli 将文本渲染为 SVG，然后将 SVG 插入到 ggplot2 的图像中，用来替换坐标轴等文本元素。初步验证的结果非常 nice：
+于是，我迅速让 Claude 进行了一个可行性验证#footnote[当时 GitHub Copilot 中有按对话次数计费的 Claude Opus 模型，学生账号爽用。俱往矣！]，先调用 typst-cli 将文本渲染为 SVG，然后将 SVG 插入到 ggplot2 的图像中，用来替换坐标轴等文本元素。初步验证的结果非常 nice：
 
 #figure(caption: [`ggtypst` 的原型代码])[
   ```r
