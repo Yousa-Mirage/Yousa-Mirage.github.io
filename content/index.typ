@@ -1,15 +1,19 @@
 #import "../config.typ": template, tufted
 #import "@preview/theorion:0.4.1": *
-#show: template
+#show: template.with(
+  fonts: ("Liu Jian Mao Cao": "/assets/LiuJianMaoCao-Regular.ttf"),
+)
 
 #{
   tufted.margin-note(image("head.jpg"))
   tufted.margin-note[
-    #html.span(class: "liujian-font")[
-      岁岁年年 叠于我身\
-      皆循时光 逝而不返\
-      无常之物 有常之物\
-      时至今日 悉数于此
+    #html.span(style: "display: block; text-align: center")[
+      #text(font: "Liu Jian Mao Cao", size: 2.5em)[
+        岁岁年年 叠于我身\
+        皆循时光 逝而不返\
+        无常之物 有常之物\
+        时至今日 悉数于此
+      ]
     ]
   ]
 }

@@ -11,17 +11,3 @@ ol,
 dl {
     line-height: 2.4rem;
 }
-
-/* 刘建毛草字体 */
-@font-face {
-    font-family: 'LiuJianMaoCao';
-    src: url('LiuJianMaoCao-Regular.ttf') format('truetype');
-}
-
-/* 应用字体到特定文字 */
-.liujian-font {
-    font-family: 'LiuJianMaoCao', serif;
-    font-size: 2.5em;
-    text-align: center;
-    display: block;
-}
