@@ -28,6 +28,6 @@
     "Noto Serif SC": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/index.css",
     "Noto Serif SC Bold": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css",
     // 首页边注：刘建毛草
-    "Liu Jian Mao Cao": "/assets/LiuJianMaoCao-Regular.ttf",
+    "Liu Jian Mao Cao": "/assets/fonts/LiuJianMaoCao-Regular.ttf",
   ),
 )
