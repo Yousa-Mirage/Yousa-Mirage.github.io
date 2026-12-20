@@ -145,6 +145,11 @@ code {
   border-color: var(--theme-code-border);
 }
 
+/* Quoted inline code follows the quote's muted text color. */
+:is(blockquote.quote-block, div[style*="border-inline-start"]) code {
+  color: inherit;
+}
+
 pre {
   background-color: var(--theme-pre-bg);
   border-color: var(--theme-pre-border);

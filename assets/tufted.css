@@ -413,9 +413,9 @@ pre.has-line-numbers {
   font-family: monospace;
 }
 
-/* Inline code */
+/* Inline code, sized to match the x-height of the surrounding text */
 code {
-  font-size: 1.2rem;
+  font-size: 0.8em;
   background-color: #f7f7f7;
   padding: 0.1em 0.3em;
   border-radius: 3px;
@@ -918,9 +918,9 @@ sup.footnote-ref {
   }
 }
 
-/* Fix code size in margin notes (including inside links) */
-.marginnote code {
-  font-size: inherit;
+/* Override Tufte's fixed code size in margin notes (including inside links) */
+:is(.marginnote, .sidenote) code {
+  font-size: 0.8em;
 }
 
 /*******************************************************************************
