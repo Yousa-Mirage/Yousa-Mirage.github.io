@@ -287,6 +287,12 @@ h5 {
   line-height: 1.2;
 }
 
+/* Keep long headings within the text column instead of the margin. */
+section > :is(h1, h2, h3, h4, h5, h6) {
+  width: 55%;
+  overflow-wrap: anywhere;
+}
+
 h2 {
   font-size: 2.3rem;
   margin-top: 2rem;
@@ -693,7 +699,8 @@ table tbody tr:hover {
     margin-right: auto;
   }
 
-  .article-byline {
+  .article-byline,
+  section > :is(h1, h2, h3, h4, h5, h6) {
     width: 100%;
   }
 }
@@ -1214,19 +1221,7 @@ section:has(> .tag-sidebar) {
   }
 }
 
-/* Keep headings beside the tag sidebar within the text column. */
-.tag-sidebar ~ :is(h1, h2, h3, h4, h5, h6) {
-  width: 55%;
-  overflow-wrap: anywhere;
-}
-
 .tag-sidebar ~ .blog-entry .blog-entry-content {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-@media (max-width: 760px) {
-  .tag-sidebar ~ :is(h1, h2, h3, h4, h5, h6) {
-    width: 100%;
-  }
 }
