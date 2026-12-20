@@ -1,8 +1,6 @@
 #import "../config.typ": template, tufted
 #import "@preview/theorion:0.4.1": *
-#show: template.with(
-  fonts: ("Liu Jian Mao Cao": "/assets/LiuJianMaoCao-Regular.ttf"),
-)
+#show: template
 
 #{
   tufted.margin-note(image("head.jpg"))

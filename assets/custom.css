@@ -12,6 +12,13 @@ dl {
     line-height: 2.4rem;
 }
 
+/* 正文字体：英文 Source Serif 4，中文思源宋体 */
+:root {
+    --font-body:
+        "Source Serif 4 Variable", "Noto Serif SC", "Source Han Serif SC",
+        "Songti SC", et-book, serif;
+}
+
 /* 代码字体：Maple Mono（字体文件在 assets/fonts/maple-mono/） */
 @font-face {
     font-family: "Maple Mono";
