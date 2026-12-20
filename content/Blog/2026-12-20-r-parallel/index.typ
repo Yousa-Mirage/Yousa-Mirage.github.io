@@ -341,7 +341,7 @@ None of the timings so far *include* the time to start the workers, because it i
   #image("images/setup-en.svg")
 ]
 
-Fork is almost free: `mclapply()` starts 8 workers in only 0.03 seconds, because it just copies the current process. All the other approaches start brand-new R processes and load the required packages. With 8 workers, PSOCK and mizu take about 0.25 to 0.3 seconds, mirai about 0.4 seconds, `in_parallel()` about 0.45 seconds and future about 0.6 to 0.8 seconds.
+Fork is almost free: `mclapply()` starts 8 workers in only 0.01 seconds, because it just copies the current process. All the other approaches start brand-new R processes and load the required packages. With 8 workers, PSOCK and mizu take about 0.13 to 0.15 seconds, mirai about 0.2 seconds, `in_parallel()` about 0.23 seconds and future about 0.3 to 0.43 seconds.
 
 An overhead of under 1 second is nothing to worry about for long-running computations. But if starting the workers is written into a function that is called repeatedly, for example calling `plan()` and then shutting it down on every call, this overhead gets multiplied by the number of calls. So the recommendations are:
 
@@ -372,7 +372,7 @@ loop1 <- function(n) {
 mclapply(c(5e6, 5e6), loop1, mc.cores = 2)
 ```
 
-*Why it gets slower:* a function is only compiled when it is called for the first time, and with `mclapply()` the first call happens in the forked child process. #link("https://github.com/wch/r-source/blob/4bc70a1e0070259f2a548f5a068b55ac8124b8f5/src/library/parallel/R/unix/mcfork.R#L33-L36")[R deliberately turns off automatic compilation in forked child processes] to avoid every child process compiling the same functions again. As a result, the function runs uncompiled in every child process. Measured on a MacBook Air, the same loop function was about *5 times* slower because of this (0.95 seconds versus 0.20 seconds).
+*Why it gets slower:* a function is only compiled when it is called for the first time, and with `mclapply()` the first call happens in the forked child process. #link("https://github.com/wch/r-source/blob/4bc70a1e0070259f2a548f5a068b55ac8124b8f5/src/library/parallel/R/unix/mcfork.R#L33-L36")[R deliberately turns off automatic compilation in forked child processes] to avoid every child process compiling the same functions again. As a result, the function runs uncompiled in every child process. Measured on a MacBook Air, the same loop function was about *5 times* slower because of this (0.44 seconds versus 0.09 seconds).
 
 The workaround is simple as well, just compile the function by hand before forking.
 
@@ -419,7 +419,7 @@ map(
 )
 ```
 
-*Why it gets slower:* `in_parallel()` relies on the carrier package to package the function and its dependencies and send them to the workers. When packaging, carrier puts the function into a new environment, and in R, changing a function's environment discards its existing bytecode. On the worker, R only compiles such functions on their second call, but every element gets a fresh copy, which never gets past its first call. Measured on a laptop, it was about *6 times* slower (0.88 seconds versus 0.14 seconds).
+*Why it gets slower:* `in_parallel()` relies on the carrier package to package the function and its dependencies and send them to the workers. When packaging, carrier puts the function into a new environment, and in R, changing a function's environment discards its existing bytecode. On the worker, R only compiles such functions on their second call, but every element gets a fresh copy, which never gets past its first call. Measured on a laptop, it was about *5 times* slower (0.45 seconds versus 0.08 seconds).
 
 I think this is not an intentional design but a side effect of how carrier packages functions. Until it is fixed, there are two ways to work around it:
 
