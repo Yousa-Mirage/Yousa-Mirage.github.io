@@ -6,6 +6,11 @@
 == 2026
 
 #tufted.blog-entry(
+  date: datetime(year: 2026, month: 12, day: 20),
+  path: "2026-12-20-r-parallel/",
+  title: "Parallel Computing in R: What We Learned After Running 1011 Benchmarks",
+)
+#tufted.blog-entry(
   date: datetime(year: 2026, month: 12, day: 15),
   path: "2026-12-15-ggtypst/",
   title: "ggtypst: The Story of Building My First R Package",
