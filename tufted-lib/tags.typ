@@ -70,7 +70,9 @@
 #let tag-page(group, index-url, index-title: "", lang: "zh") = {
   html.p(class: "tag-back", html.a(href: index-url, if lang.starts-with("zh") {
     "← 返回" + if index-title == "" { "列表" } else { index-title }
-  } else { "← Back to " + if index-title == "" { "index" } else { index-title } }))
+  } else {
+    "← Back to " + if index-title == "" { "index" } else { index-title }
+  }))
   heading(level: 1, group.name)
   html.p(
     class: "tag-summary",
