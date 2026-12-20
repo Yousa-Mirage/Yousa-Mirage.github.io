@@ -237,7 +237,9 @@ mizu 在这一关表现亮眼：*不分块也只要 0.03 秒*。它通过共享�
 
 先用一张示意图看看问题出在哪。假设有 4 个 worker、32 个这样的任务：
 
-#figure(caption: [示意图：32 个按耗时升序排列的任务分给 4 个 worker。柱子越高，这个 worker 越晚收工；整体耗时取决于最高的那根。])[
+#figure(
+  caption: [示意图：32 个按耗时升序排列的任务分给 4 个 worker。柱子越高，这个 worker 越晚收工；整体耗时取决于最高的那根。],
+)[
   #image("images/sched-demo-zh.svg")
 ]
 
@@ -284,7 +286,9 @@ res <- res[order(o)]
 
 *测试方案：*16 个任务，每个任务对数据框的某一列求和。计算本身很轻，单进程处理 1 GB 数据只要 0.29 秒，所以这个测试几乎只测"把数据送到 worker"的代价。我们用 8 个 worker，每个方案都分别测普通传数据和先用 `mori::share()` 共享两种方式。
 
-#figure(caption: [1 GB 数据，16 个任务，8 个 worker。红点：直接传数据；蓝点：先用 `mori::share()` 共享。横轴是对数刻度；竖线是单进程耗时。])[
+#figure(
+  caption: [1 GB 数据，16 个任务，8 个 worker。红点：直接传数据；蓝点：先用 `mori::share()` 共享。横轴是对数刻度；竖线是单进程耗时。],
+)[
   #image("images/data-zh.svg")
 ]
 

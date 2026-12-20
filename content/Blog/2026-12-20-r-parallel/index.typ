@@ -183,7 +183,9 @@ This is the most typical scenario that is "worth parallelizing": every task take
 
 *Test design:* 128 identical pure-R computation tasks, each taking about 0.95 seconds on a single core, about 121 seconds in total in a single process. Each approach then ran them with 1, 2, 4, 8, 16 and 32 workers.
 
-#figure(caption: [Speedup on heavy computation tasks. The dashed line is the ideal case (speedup = number of workers).])[
+#figure(
+  caption: [Speedup on heavy computation tasks. The dashed line is the ideal case (speedup = number of workers).],
+)[
   #image("images/heavy-en.svg")
 ]
 
@@ -201,7 +203,9 @@ Sometimes each task is light, there are just a lot of them: a small transformati
 
 *Test design:* apply `x + 1` to each of 100,000 numbers. Single-process `lapply()` needs only *0.04 seconds*, about 0.4 microseconds per element. We used 8 workers and tested two ways of writing it: handing the 100,000 elements directly to the parallel function ("default"), and first splitting them by hand into 8 chunks so that each worker processes one whole chunk ("manual chunking").
 
-#figure(caption: [100,000 tiny tasks, 8 workers. The x-axis is on a log scale; the vertical line is the time of single-process lapply.])[
+#figure(
+  caption: [100,000 tiny tasks, 8 workers. The x-axis is on a log scale; the vertical line is the time of single-process lapply.],
+)[
   #image("images/tiny-en.svg")
 ]
 
@@ -239,7 +243,9 @@ The durations of real tasks are often uneven. When fitting models by group, some
 
 First, a schematic shows where the problem lies. Suppose there are 4 workers and 32 such tasks:
 
-#figure(caption: [Schematic: 32 tasks sorted by ascending duration, distributed to 4 workers. The taller the bar, the later that worker finishes; the overall time depends on the tallest bar.])[
+#figure(
+  caption: [Schematic: 32 tasks sorted by ascending duration, distributed to 4 workers. The taller the bar, the later that worker finishes; the overall time depends on the tallest bar.],
+)[
   #image("images/sched-demo-en.svg")
 ]
 
@@ -247,7 +253,9 @@ With sequential contiguous chunks, the last worker gets all the large tasks, whi
 
 The measured results are similar to the schematic:
 
-#figure(caption: [Uneven tasks: speedup as the number of workers changes. The dashed lines are theoretical values calculated directly from the task durations.])[
+#figure(
+  caption: [Uneven tasks: speedup as the number of workers changes. The dashed lines are theoretical values calculated directly from the task durations.],
+)[
   #image("images/unbalanced-en.svg")
 ]
 
@@ -286,7 +294,9 @@ Suppose you have a 1 GB data frame and want to analyse it many times by column, 
 
 *Test design:* 16 tasks, each summing one column of the data frame. The computation itself is light, and a single process handles the 1 GB of data in only 0.29 seconds, so this test measures almost nothing but the cost of "sending the data to the workers". We used 8 workers and tested each approach in two ways, passing the data normally and sharing it first with `mori::share()`.
 
-#figure(caption: [1 GB of data, 16 tasks, 8 workers. Red dots: passing the data directly; blue dots: sharing it first with `mori::share()`. The x-axis is on a log scale; the vertical line is the single-process time.])[
+#figure(
+  caption: [1 GB of data, 16 tasks, 8 workers. Red dots: passing the data directly; blue dots: sharing it first with `mori::share()`. The x-axis is on a log scale; the vertical line is the single-process time.],
+)[
   #image("images/data-en.svg")
 ]
 
