@@ -26,9 +26,10 @@ commit message:
             *) printf '{{ GREEN }}已跳过 push。\n{{ NORMAL }}' ;; \
         esac
 
-# Format all typst files with typstyle
+# Format with typstyle and biome
 format:
     @typstyle -l 120 -i .
+    @biome format --write
 
 # Watch for changes and rebuild automatically
 watch:
