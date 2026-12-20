@@ -23,9 +23,9 @@
   fonts: (
     // 正文：英文 Crimson Pro
     "Crimson Pro": "/assets/fonts/crimson-pro.css",
-    // 正文：中文思源宋体
-    "Noto Serif SC": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/index.css",
-    "Noto Serif SC Bold": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css",
+    // 正文：中文霞鹜文楷
+    "LXGW WenKai": "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css",
+    "LXGW WenKai Bold": "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css",
     // 首页边注：刘建毛草
     "Liu Jian Mao Cao": "/assets/fonts/LiuJianMaoCao-Regular.ttf",
   ),

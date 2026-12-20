@@ -12,11 +12,10 @@ dl {
   line-height: 2.4rem;
 }
 
-/* 正文字体：英文 Crimson Pro，中文思源宋体 */
+/* 正文字体：英文 Crimson Pro，中文霞鹜文楷 */
 :root {
   --font-body:
-    "Crimson Pro", "Noto Serif SC", "Source Han Serif SC", "Songti SC", et-book,
-    serif;
+    "Crimson Pro", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", serif;
 }
 
 /* 代码字体：Maple Mono（字体文件在 assets/fonts/maple-mono/） */
