@@ -21,9 +21,8 @@
   ),
   feed-dir: ("Blog/",),
   fonts: (
-    // 正文：英文 Source Serif 4
-    "Source Serif 4": "https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5/opsz.css",
-    "Source Serif 4 Italic": "https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5/opsz-italic.css",
+    // 正文：英文 Crimson Pro
+    "Crimson Pro": "/assets/fonts/crimson-pro.css",
     // 正文：中文思源宋体
     "Noto Serif SC": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/index.css",
     "Noto Serif SC Bold": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css",
