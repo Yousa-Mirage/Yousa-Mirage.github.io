@@ -55,7 +55,7 @@ document no_quarto="false":
 
 `no_quarto` 选项默认值为 `false`。如果你在终端里运行 `just document`，就会像之前一样执行所有命令，包括 Quarto 渲染；如果你运行 `just document --no-quarto`，就会跳过 Quarto 渲染，只生成规则文档，从而极大缩短了调试时间。
 
-_难道不能直接用 Make 代替 Just 吗？_
+#quote[难道不能直接用 Make 代替 Just 吗？]
 
 大概可以。我只是从来没写过 Makefile，而且是通过一位合作开发者才知道 Just 的。
 
