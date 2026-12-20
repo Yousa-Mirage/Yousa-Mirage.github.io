@@ -139,6 +139,11 @@ a:visited {
   text-underline-offset: 0.15em;
 }
 
+/* Footnote numbers link both ways without an underline. */
+a.footnote-ref-link {
+  text-decoration: none;
+}
+
 code {
   background-color: var(--theme-code-bg);
   color: var(--theme-code-text);
