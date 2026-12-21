@@ -10,6 +10,9 @@
 )
 
 #tufted.margin-note[
+  #image("images/logo.png", width: 50%)
+]
+#tufted.margin-note[
   #link("./zh.html")[中文版在这里。]
 ]
 

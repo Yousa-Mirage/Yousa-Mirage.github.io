@@ -8,6 +8,9 @@
 )
 
 #tufted.margin-note[
+  #image("images/logo.png", width: 50%)
+]
+#tufted.margin-note[
   #link("./")[The English version is available here.]
 ]
 
