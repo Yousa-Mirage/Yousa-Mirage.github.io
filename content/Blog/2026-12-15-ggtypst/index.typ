@@ -4,7 +4,7 @@
   title: "ggtypst: The Story of Building My First R Package",
   author: "Yousa Mirage",
   date: datetime(year: 2026, month: 12, day: 15),
-  tags: ("R", "Rust", "ggtypst", "Typst"),
+  tags: ("R", "Rust", "Typst"),
   lang: "en",
   extra-info: "This English version is translated by AI from the Chinese original.",
 )

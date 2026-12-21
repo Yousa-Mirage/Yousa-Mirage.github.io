@@ -4,7 +4,7 @@
   title: "ggtypst 开发记——我的第一个 R 包",
   author: "天然純真",
   date: datetime(year: 2026, month: 12, day: 15),
-  tags: ("R", "Rust", "ggtypst", "Typst"),
+  tags: ("R", "Rust", "Typst"),
 )
 
 #tufted.margin-note[
