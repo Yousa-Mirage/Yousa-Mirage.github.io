@@ -1,5 +1,11 @@
 #import "layout.typ": margin-note
 
+/// Convert a Typst size such as `250pt`, `50%`, or `50% + 1em` to CSS.
+#let css-size(size) = {
+  let css = repr(size).replace(regex("^0% \\+ | \\+ 0pt$"), "")
+  if css.contains(" ") { "calc(" + css + ")" } else { css }
+}
+
 /// Apply HTML-specific rendering for figures, captions, images, and tables.
 ///
 /// Tables are wrapped in a scroll container, captions are moved into margin
@@ -35,32 +41,24 @@
   // Add lazy-loading related attributes to raster images in HTML output.
   show image: it => context {
     if target() == "html" and type(it.source) == str {
-      let alt = if it.alt == none { "" } else { it.alt }
-
-      let dims = measure(it)
-      let img-w = int(dims.width.pt())
-      let img-h = int(dims.height.pt())
-
-      // When use scale to resize an image (e.g., `width: 50%`),
-      // the measured dimensions are zero.
+      // Measured sizes give the browser the aspect ratio before the image
+      // loads. They are zero for relative widths such as `width: 50%`, as
       // `layout` is not available when exporting to HTML.
-      if img-w > 0 and img-h > 0 {
-        html.img(
-          src: it.source,
-          alt: alt,
-          loading: "lazy",
-          decoding: "async",
-          width: img-w,
-          height: img-h,
-        )
-      } else {
-        html.img(
-          src: it.source,
-          alt: alt,
-          loading: "lazy",
-          decoding: "async",
-        )
-      }
+      let dims = measure(it)
+      let (img-w, img-h) = (int(dims.width.pt()), int(dims.height.pt()))
+
+      let width = it.at("width", default: auto)
+      let height = it.at("height", default: auto)
+      if width == auto and height != auto and img-w > 0 { width = dims.width }
+
+      html.img(
+        src: it.source,
+        alt: if it.alt == none { "" } else { it.alt },
+        loading: "lazy",
+        decoding: "async",
+        ..if img-w > 0 and img-h > 0 { (width: img-w, height: img-h) },
+        ..if width != auto { (style: "width: " + css-size(width)) },
+      )
     } else {
       it
     }
