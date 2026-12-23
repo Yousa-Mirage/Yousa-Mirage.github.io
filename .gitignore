@@ -17,6 +17,7 @@ uv.lock
 !.vscode/settings.json
 .zed/*
 !.zed/settings.json
+.winc/
 *.swp
 *.swo
 
