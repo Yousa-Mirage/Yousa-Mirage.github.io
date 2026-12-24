@@ -180,6 +180,10 @@ I first had AI write a prototype on a new branch. Once it showed the idea worked
 
 One key problem came up here: fonts. Native glyphs work fine on ragg, `png()`, `cairo_pdf()`, and Quartz, but R's built-in `pdf()` and `postscript()` devices can only refer to fonts by name and cannot embed arbitrary fonts, so the PDFs users export might come out wrong. Yet the whole point of PDF is that it looks the same wherever it is opened. So the Rust layer also reads the glyph outlines from the font files, and the grob chooses at draw time based on the current graphics device: devices that handle fonts correctly get native glyphs, and the others get outline paths. Thanks to drawing the paths directly, content that R's grid cannot draw yet, such as gradients, images, and color emoji, can simply be rendered by Rust into high-resolution bitmaps and inserted.
 
+#figure(caption: [Typst annotations in one plot: rich text, math, gradients, tilings, emoji, and rotated text])[
+  #image("images/annotate.png")
+]
+
 And so `rsvg` and `grImport2` were removed completely, and with them went the SVG, the XML parsing, and the `librsvg` dependency. The patches written specifically for SVG were deleted along with the old pipeline. According to the image snapshot tests, text drawn by the new pipeline is within 0.12pt of where `ggplot2` text is, and its ink area matches `ggplot2` exactly:
 
 #figure(caption: [Ratio of the ink area of Typst text to that of `ggplot2` text])[

@@ -178,6 +178,10 @@ install.packages(
 
 这里遇到了一个关键问题：字体。原生字形在 ragg、`png()`、`cairo_pdf()`、Quartz 上都没问题，但 R 自带的 `pdf()` 和 `postscript()` 设备只能按名称引用字体，没法嵌入任意字体，用户导出的 PDF 反而可能出问题，而 PDF 存在的意义恰恰是在哪里打开都一样。所以 Rust 层还会额外从字体文件中读取字形的轮廓，由 grob 在绘制时根据当前的图形设备做选择：能正确处理字体的输出设备用原生字形，其他设备则使用轮廓路径。得益于直接绘制轮廓路径的方案，渐变、图片、彩色 Emoji 等目前的 R grid 画不了的内容，就可以直接让 Rust 渲染成高清位图后插入。
 
+#figure(caption: [在同一张图中使用 Typst 标注：富文本、公式、渐变、平铺填充、Emoji 和旋转文字])[
+  #image("images/annotate.png")
+]
+
 就这样，`rsvg` 和 `grImport2` 被彻底移除，SVG、XML 解析和 `librsvg` 依赖也随之消失，之前那些专门针对 SVG 的补丁，也和旧管线一起被删掉了。经过图像快照测试，新渲染管线画出的文字和 `ggplot2` 文字的位置相差不到 0.12pt，墨迹面积也和 `ggplot2` 完全一致：
 
 #figure(caption: [Typst 文字与 `ggplot2` 文字的墨迹面积之比])[
